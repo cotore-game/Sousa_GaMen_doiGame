@@ -130,6 +130,21 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7497f50cafbf326449c18d1088867c9f
+    m_Address: Novel/Backgrounds/Stage2Boss
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe512008ac4c4b19af30ac75badab9e7
+    m_Address: Novel/Backgrounds/Plain
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b766ac96d5a4fb4ab0b827ce6d08db3
+    m_Address: Novel/Backgrounds/SlothHomeInterior
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: e3b5b79f0f9bae044823a86f9a9715ba, type: 2}
   m_SchemaSet:

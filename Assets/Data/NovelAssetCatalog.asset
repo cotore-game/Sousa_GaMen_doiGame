@@ -64,7 +64,7 @@ MonoBehaviour:
   - characterName: "\u4E2D\u7530\u3088\u306D\u5B50"
     expression: "\u6012\u308A"
     sprite:
-      m_AssetGUID: 6a7224d8b274d5042b1a162285957e75
+      m_AssetGUID: 3e40ddc8dd3a1da4285744fc6ff4ba5c
       m_SubObjectName:
       m_SubObjectType:
       m_SubObjectGUID:
@@ -191,6 +191,27 @@ MonoBehaviour:
   - backgroundName: "\u68EE\u306E\u80CC\u666F"
     sprite:
       m_AssetGUID: d7a38dff235d9954eb8be73c72eb07f1
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+  - backgroundName: ステージ2魔王戦背景
+    sprite:
+      m_AssetGUID: 7497f50cafbf326449c18d1088867c9f
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+  - backgroundName: 平原
+    sprite:
+      m_AssetGUID: fe512008ac4c4b19af30ac75badab9e7
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+  - backgroundName: 家の中
+    sprite:
+      m_AssetGUID: 6b766ac96d5a4fb4ab0b827ce6d08db3
       m_SubObjectName:
       m_SubObjectType:
       m_SubObjectGUID:
