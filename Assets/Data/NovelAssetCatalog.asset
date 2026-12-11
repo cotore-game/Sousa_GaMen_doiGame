@@ -64,7 +64,7 @@ MonoBehaviour:
   - characterName: "\u4E2D\u7530\u3088\u306D\u5B50"
     expression: "\u6012\u308A"
     sprite:
-      m_AssetGUID: 6a7224d8b274d5042b1a162285957e75
+      m_AssetGUID: 3e40ddc8dd3a1da4285744fc6ff4ba5c
       m_SubObjectName:
       m_SubObjectType:
       m_SubObjectGUID:
