@@ -34,12 +34,15 @@ namespace ADV.Presentation
         {
             _view.ClearError();
             _view.SetActive(true);
-            await _textPresenter.DisplayTextAsync("", BuildBodyText(question, choices), 50, 30, cancellable, false);
-
-            string selected = await WaitForValidInputAsync(choices, cancellable);
-
-            _view.SetActive(false);
-            return selected;
+            try
+            {
+                await _textPresenter.DisplayTextAsync("", BuildBodyText(question, choices), 50, 30, cancellable, false);
+                return await WaitForValidInputAsync(choices, cancellable);
+            }
+            finally
+            {
+                if (_view != null) _view.SetActive(false);
+            }
         }
 
         /// <summary>
@@ -78,7 +81,6 @@ namespace ADV.Presentation
                     if (cancellable?.IsCancellationRequested ?? false)
                         return null;
 
-                    // InputField の onSubmit を UniTask で待機
                     string raw = await WaitForSubmitAsync(cancellable);
 
                     if (raw == null) return null;   // キャンセル
@@ -90,46 +92,36 @@ namespace ADV.Presentation
 
                     // 不正入力: フィードバックを出すが、待機(Delay)せずにすぐ次の待機へ戻る
                     _view.ShowError($"「{trimmed}」は選択肢にありません");
-                    _view.ActivateInput();
                 }
             }
             finally
             {
-                _view.InputField.onValueChanged.RemoveListener(onValueChanged);
+                if (_view != null) _view.InputField.onValueChanged.RemoveListener(onValueChanged);
             }
         }
 
         /// <summary>
-        /// TMP_InputField.onSubmit を UniTaskCompletionSource でラップして1回分待機する。
+        /// プラットフォームに応じた入力欄で、1回の回答を待つ。
         /// </summary>
-        private UniTask<string> WaitForSubmitAsync(CancellableTask cancellable)
+        private async UniTask<string> WaitForSubmitAsync(CancellableTask cancellable)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return await WebGlChoiceInput.ReadAsync(_view.InputField, _view.ClearError, cancellable);
+#else
             var tcs = new UniTaskCompletionSource<string>();
-
-            UnityAction<string> handler = null;
-            handler = text =>
-            {
-                _view.InputField.onSubmit.RemoveListener(handler);
-                tcs.TrySetResult(text);
-            };
-
+            UnityAction<string> handler = text => tcs.TrySetResult(text);
             _view.InputField.onSubmit.AddListener(handler);
-            _view.ActivateInput();
-
-            // キャンセルが来た場合は null で解決
-            if (cancellable != null)
+            using var registration = (cancellable?.Token ?? default).Register(() => tcs.TrySetResult(null));
+            try
             {
-                if (cancellable.Token.CanBeCanceled)
-                {
-                    cancellable.Token.Register(() =>
-                    {
-                        _view.InputField.onSubmit.RemoveListener(handler);
-                        tcs.TrySetResult(null);
-                    });
-                }
+                _view.ActivateInput();
+                return await tcs.Task;
             }
-
-            return tcs.Task;
+            finally
+            {
+                if (_view != null) _view.InputField.onSubmit.RemoveListener(handler);
+            }
+#endif
         }
 
         public void Dispose() { }
